@@ -1,7 +1,7 @@
-:root{color-scheme:dark;--bg:#10131a;--panel:#1a2030;--border:#303c50;--text:#f0f5ff;--muted:#b9c9de;--blue:#8ebdff;--orange:#ffad75;--signal:#3875ee;--radius:22px}
+:root{color-scheme:dark;--bg:#101114;--panel:#191e2a;--border:#34425b;--text:#f4f8ff;--muted:#bbc9de;--blue:#9fc5ff;--orange:#ff8c49;--signal:#345cff;--radius:22px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 75% 4%,#193563 0%,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 75% 4%,#152955 0%,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 html[lang=fa] body{font-family:Kalameh,"Kalameh Regular",Tahoma,"Segoe UI",sans-serif;line-height:1.9}
 a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 a:hover{text-decoration-color:var(--orange)}
@@ -21,7 +21,7 @@ h3{font-size:1.18rem;line-height:1.45;margin-block:10px 6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--blue);color:#111b2c;font-weight:750;border:1px solid var(--blue);padding:11px 20px;border-radius:13px;text-decoration:none}
 .btn.secondary{background:transparent;color:var(--text);border-color:#6b7b91}
 .note{font-size:.875rem;color:var(--muted)}
-.diagram{padding:25px 22px;border:1px solid var(--border);border-radius:calc(var(--radius) + 10px);background:#131d2b;box-shadow:0 25px 70px #080c15a0}
+.diagram{padding:25px 22px;border:1px solid var(--border);border-radius:calc(var(--radius) + 10px);background:#141c29;box-shadow:0 25px 70px #080c15a0}
 .diagram header{color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px}
 .wave{height:88px;margin-block:32px 18px;display:flex;justify-content:center;align-items:center;gap:6px;border-bottom:1px solid #40516a}
 .wave span{width:7px;min-width:3px;height:var(--h);background:var(--blue);border-radius:5px}
@@ -52,3 +52,13 @@ footer{padding-block:36px 50px;color:var(--muted);font-size:.88rem;display:flex;
 .hero>*,.split>*,.cards>*,.strip>*,.nav>*{min-width:0}
 .path div{min-width:0;overflow-wrap:anywhere}
 .card p,.note,figcaption{overflow-wrap:anywhere}
+
+/* Dynamic Flow official identity: exact logo files, not a reconstruction. */
+.brand-lockup{display:block;width:174px;height:auto;max-width:100%}.brand small{padding-inline-start:5px;margin-top:3px}
+.hero-visual{min-width:0;background:#191e29;border:1px solid #3b4e71;border-radius:28px;padding:22px;box-shadow:0 24px 70px #080b14b0}
+.hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;color:var(--orange);font-size:.77rem;letter-spacing:.13em;font-weight:800}
+.hero-top img{width:62px;height:62px;object-fit:contain}
+.hero-ui{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #57678a;box-shadow:0 15px 40px #00000060}
+.hero-visual .note{padding-top:14px}.source-compare{padding:18px;margin-block-start:18px;background:#1a2231;border:1px solid #34425b;border-radius:16px;color:var(--muted)}
+html[lang=fa] .kicker,html[lang=fa] .hero-top{letter-spacing:normal}
+@media(max-width:560px){.brand-lockup{width:122px}.navlinks{gap:7px}.hero-visual{padding:14px}.hero-top img{width:48px;height:48px}}
