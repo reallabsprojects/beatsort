@@ -6,7 +6,7 @@ if the repository is private. Read-only checkout with pinned official Action SHA
 no secret configuration, persistent credentials, model downloads, FFmpeg installation,
 audio download, release writing, build artifact uploading or paid runners.
 
-The 19 mandatory metadata, local authorization and copy-plan tests cover both platforms,
+The 20 mandatory metadata, local authorization and copy-plan tests cover both platforms,
 plus six existing Node transport tests and syntax checks for every shipped JS file.
 If both FFmpeg and FFprobe already exist on a runner, the unchanged full source suite
 also runs against temporary synthetic fixtures. Otherwise the job summary explicitly

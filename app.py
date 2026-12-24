@@ -216,7 +216,7 @@ def main():
     if not args.browser:
         from desktop import launch
         return launch(db,args.port)
-    s,e=server(db,args.port);url=f'http://127.0.0.1:{s.server_port}/';print('BeatSort 0.5.0-rc.4+source.1:',url,flush=True)
+    s,e=server(db,args.port);url=f'http://127.0.0.1:{s.server_port}/';print('BeatSort 0.5.0-rc.5+source.1:',url,flush=True)
     webbrowser.open(s.launch_url)
     try:s.serve_forever()
     finally:s.server_close();s.audio_cache.cleanup()

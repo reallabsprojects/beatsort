@@ -1,6 +1,6 @@
 # BeatSort — local music organizer
 
-**0.5.0-rc.4+source.1** | Source-only prerelease candidate, not a Windows installer.  
+**0.5.0-rc.5+source.1** | Source-only prerelease candidate, not a Windows installer.  
 Creator: Amir Mirbagheri · Real Labs. [فارسی](README-FA.md)
 
 BeatSort scans local audio libraries and previews organized copies grouped by genre and 10/20-BPM bands. Originals and filenames are preserved. Metadata conflicts and uncertain results are sent to Review/Unknown rather than asserted as accurate genres.
@@ -26,3 +26,5 @@ ffprobe -version
 To test safely, use an isolated new database and synthetic files you own. Do not publish personal library paths or export data. Never expose or forward the localhost server.
 
 **License:** authored code/docs MIT; official branding, logos, artwork and commercial fonts excluded. Generic text controls replace all icon/artwork payloads. See [LICENSE-SCOPE.md](LICENSE-SCOPE.md) and [THIRD-PARTY.md](THIRD-PARTY.md). [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Release notes](RELEASE-NOTES.md).
+
+RC5 fixes confirmed Windows short-path alias containment: copy succeeds after canonical comparison; originals remain intact. See QA-SOURCE.md.

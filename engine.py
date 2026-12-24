@@ -284,7 +284,7 @@ class Engine:
                 for item in items:
                     src=Path(item['src']);dst=Path(item['dst']);tmp=None
                     try:
-                        if not guarded_path(src) or not guarded_path(dst) or not dst.resolve().is_relative_to(dest) or digest(src)!=item['hash']:raise ValueError('Source or destination changed')
+                        if not guarded_path(src) or not guarded_path(dst) or not dst.resolve().is_relative_to(dest.resolve()) or digest(src)!=item['hash']:raise ValueError('Source or destination changed')
                         dst.parent.mkdir(parents=True,exist_ok=True)
                         if not guarded_path(dst):raise ValueError('Unsafe destination path')
                         fd,temp=tempfile.mkstemp(dir=dst.parent,prefix='.beatsort-copy-')

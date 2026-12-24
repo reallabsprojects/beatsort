@@ -1,3 +1,14 @@
+# Release notes - 0.5.0-rc.5+source.1
+
+- Fix a Windows copy-plan failure when a local destination is named with an 8.3 short alias: compare canonical destination and candidate paths, retaining existing reparse, hash and collision checks.
+- New deterministic alias-normalization regression and copy error details make future failures diagnosable.
+- Native Windows 10: actual short alias previously copied 0, fixed copy 1, undo removed only the copied file; original remained. Core 19 passed, one symlink privilege skip; Linux 20/20; Node 6/6 and JS syntax checks passed on both. Hosted Windows CI for RC5 is pending.
+- Authored code/docs MIT only; identity, fonts, media, installer, FFmpeg and model weights excluded. No new installer, acoustic genre accuracy, signing or native GUI regression claimed.
+
+## فارسی
+در RC5 مقایسه مسیر مقصد با مسیر استاندارد ویندوز اصلاح شد. در آزمون واقعی مسیر کوتاه، نسخه قبلی صفر فایل کپی کرد و نسخه اصلاح‌شده یک فایل را کپی کرد؛ بازگردانی فقط نسخه کپی را حذف کرد. آزمون ابری ویندوز هنوز در انتظار است. این انتشار فقط سورس است.
+
+## Historical RC4+source.1 notes
 # Release notes — 0.5.0-rc.4+source.1
 
 This code-only packaging revision derives from the exact private RC4 source SHA-256:
