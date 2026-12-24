@@ -14,6 +14,7 @@ CORE = {
     "test_authorized_import.ImportTests.test_symlink_skipped",
     "test_band_folders.Bands.test_boundaries",
     "test_band_folders.Bands.test_generic_and_filters",
+    "test_band_folders.Bands.test_copy_canonical_destination_alias",
     "test_band_folders.Bands.test_plan_and_copy_both_widths",
     "test_genre.Genre.test_path_or_conflict_not_bpm",
     "test_metadata_rc3.MetadataRC3.test_analyze_metadata_only",
