@@ -70,7 +70,7 @@ def native_window_script():
 def create_window():
     win=QMainWindow()
     win.setWindowFlag(Qt.WindowType.FramelessWindowHint,True)
-    win.setWindowTitle('BeatSort · 0.5.0-rc.4+source.1')
+    win.setWindowTitle('BeatSort · 0.5.0-rc.5+source.1')
     win.resize(1440,900)
     win.setMinimumSize(900,650)
     return win
