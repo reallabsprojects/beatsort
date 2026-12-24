@@ -1,4 +1,5 @@
 import tempfile,unittest,hashlib
+from unittest.mock import patch
 from pathlib import Path
 from engine import Engine,tempo_band,grouping_genre
 from beatsort_scanflow import filters,matching
@@ -32,7 +33,8 @@ class Bands(unittest.TestCase):
     preview,plan=e.preview(out,rows,detached=True,band_width=width)
     self.assertEqual(preview['groups'],expected)
     self.assertFalse(list(out.iterdir()))
-    self.assertEqual(e.execute_detached(plan)['copied'],len(rows))
+    result=e.execute_detached(plan)
+    self.assertEqual(result['copied'],len(rows),result['errors'])
     for item in preview['items']:
      old,new=Path(item['src']),Path(item['dst'])
      self.assertEqual(old.name,new.name)
@@ -41,3 +43,24 @@ class Bands(unittest.TestCase):
     again,_=e.preview(out,rows,detached=True,band_width=width)
     self.assertFalse(again['items']);self.assertEqual(len(again['skipped']),len(rows))
 
+
+ def test_copy_canonical_destination_alias(self):
+  # Windows resolve() can expand an 8.3 short name while abspath() preserves it.
+  # Simulate this prefix normalization without requiring 8.3 support on the runner.
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp); source=root/'Source'; source.mkdir(); out=root/'OutputAlias'; out.mkdir()
+   p=source/'sample.mp3'; p.write_bytes(b'local test fixture')
+   rows=[{'path':str(p),'scan_root':str(source),'hash':hashlib.sha256(p.read_bytes()).hexdigest(),'bpm':132,'genre':'Tech House','genre_source':'tag'}]
+   e=Engine(root/'test.sqlite3'); preview,plan=e.preview(out,rows,detached=True)
+   original_resolve=Path.resolve
+   def normalized(path,*args,**kwargs):
+    resolved=original_resolve(path,*args,**kwargs)
+    alias=original_resolve(out)
+    if resolved.is_relative_to(alias):return alias.with_name('CanonicalOutput')/resolved.relative_to(alias)
+    return resolved
+   with patch.object(Path,'resolve',normalized):
+    result=e.execute_detached(plan)
+   self.assertEqual(result['copied'],1,result['errors'])
+   self.assertEqual(Path(preview['items'][0]['dst']).read_bytes(),p.read_bytes())
+   self.assertEqual(e.undo()['removed'],1)
+   self.assertTrue(p.is_file())
