@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BeatSort — Local organizer | Welcome</title>
+
+
+
+<style>
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: "Vazirmatn", "Inter", sans-serif; }
+  </style>
+<link href="/style.css" rel="stylesheet"/><link href="/runtime.css" rel="stylesheet"/><link rel="stylesheet" href="/glass.css">
+<script defer src="/glass.js"></script>
+</head>
+<body class="min-h-[1024px] w-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body flex flex-col" data-page="welcome" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Top Utility Bar -->
+<header class="w-full px-gutter-xl py-gutter-md bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+<div class="flex items-center gap-gutter-sm">
+<span aria-hidden="true" class="w-2 h-2 rounded-full bg-light-tertiary dark:bg-dark-tertiary"></span>
+<span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm" data-i18n-en="100% Offline DSP Engine · Zero Cloud Upload" data-i18n-fa="موتور تحلیل کاملاً آفلاین · بدون آپلود ابری">100% Offline DSP Engine · Zero Cloud Upload</span>
+</div>
+<div class="flex items-center gap-gutter-sm">
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change" id="theme-toggle" type="button">
+<span data-design-text-token="label-md" id="theme-label">Light Theme</span>
+</button>
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change" id="lang-toggle" type="button">
+<span data-design-text-token="label-md" id="lang-label">FA / RTL</span>
+</button>
+</div>
+</header>
+<!-- Main Centered Welcome Workspace -->
+<main class="flex-1 w-full max-w-5xl mx-auto px-gutter-xl py-gutter-xl flex flex-col justify-center gap-gutter-xl">
+<!-- Brand Hero Banner -->
+<section class="relative overflow-hidden rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+<div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-md">
+<span aria-hidden="true" class="h-14 w-auto hidden dark:block bs-generic-icon">▦</span>
+<span aria-hidden="true" class="h-14 w-auto block dark:hidden bs-generic-icon">▦</span>
+<h1 class="font-headline text-headline-lg text-balance" data-design-text-token="headline-lg" data-i18n-en="Intelligent Music Organizer &amp; Audio Analysis Studio" data-i18n-fa="مرتب‌ساز هوشمند موزیک و استودیوی تحلیل صوتی">
+            Intelligent Music Organizer &amp; Audio Analysis Studio
+          </h1>
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md" data-i18n-en="Scan folders for tempo, genre, and musical key. Preview your folder structure before copying." data-i18n-fa="پوشه‌های محلی را اسکن کنید، BPM، گام کاملوت و انرژی قطعات را به‌صورت آفلاین تحلیل کنید و کتابخانهٔ خود را با پیش‌نمایش امن مرتب نمایید.">
+            Scan folders for tempo, genre, and musical key. Preview your folder structure before copying.
+          </p>
+</div>
+<!-- Windows App Icon Preview -->
+<div class="hidden md:flex flex-col items-center gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+<span aria-hidden="true" class="w-16 h-16 hidden dark:block bs-generic-icon">▦</span>
+<span aria-hidden="true" class="w-16 h-16 block dark:hidden bs-generic-icon">▦</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Windows 11 x64</span>
+</div>
+</div>
+<!-- Engine Readiness Strip -->
+<div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+<div class="flex flex-wrap items-center gap-gutter-md">
+<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">Offline analysis</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">FLAC · WAV · AIFF · MP3 · M4A</span>
+</div>
+<div class="flex items-center gap-gutter-sm">
+<span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="mono-sm">Indexed tracks</span>
+</div>
+</div>
+</section>
+<!-- 3 Quick-Start Action Cards -->
+<section aria-label="Quick start actions" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+<a class="h-full p-gutter-lg rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex flex-col justify-between gap-gutter-md hover:opacity-95 transition-opacity duration-state-change" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="/scanner.html">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded bg-light-surface-container-lowest/20 dark:bg-dark-surface-container-lowest/20 flex items-center justify-center">
+<span aria-hidden="true" class="w-5 h-5 bs-generic-icon">▪</span>
+</div>
+<span class="font-mono text-mono-sm" data-design-text-token="mono-sm">STEP 01</span>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<h2 class="font-title text-title-lg" data-design-text-token="title-lg" data-i18n-en="Scan Music Folders" data-i18n-fa="اسکن پوشه‌های موزیک">Scan Music Folders</h2>
+<p class="font-body text-body-sm" data-design-text-token="body-sm" data-i18n-en="Add local drives or DJ crates to analyze BPM, Camelot key, and duplicates." data-i18n-fa="پوشه‌های محلی را برای تحلیل BPM، گام کاملوت و فایل‌های تکراری اضافه کنید.">
+            Add local drives or DJ crates to analyze BPM, Camelot key, and duplicates.
+          </p>
+</div>
+</a>
+<a class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="/dashboard.html">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center">
+<span aria-hidden="true" class="w-5 h-5 hidden dark:inline bs-generic-icon">▪</span>
+<span aria-hidden="true" class="w-5 h-5 inline dark:hidden bs-generic-icon">▪</span>
+</div>
+<span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">WORKSPACE</span>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<h2 class="font-title text-title-lg" data-design-text-token="title-lg" data-i18n-en="Open Main Dashboard" data-i18n-fa="ورود به داشبورد اصلی">Open Main Dashboard</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm" data-i18n-en="Browse indexed music and its analysis." data-i18n-fa="ادامهٔ کار با ۴ پوشهٔ فعال، خوشه‌های هارمونیک و نمودار BPM.">
+            Browse indexed music and its analysis.
+          </p>
+</div>
+</a>
+<a class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="/library.html">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center">
+<span aria-hidden="true" class="w-5 h-5 hidden dark:inline bs-generic-icon">▪</span>
+<span aria-hidden="true" class="w-5 h-5 inline dark:hidden bs-generic-icon">▪</span>
+</div>
+<span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">LIBRARY</span>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<h2 class="font-title text-title-lg" data-design-text-token="title-lg" data-i18n-en="Browse Music Library" data-i18n-fa="مرور کتابخانه موزیک">Browse Music Library</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm" data-i18n-en="Inspect track metadata, audition Sonic Waveforms, and filter by Camelot key." data-i18n-fa="بررسی متادیتا، پخش موج صوتی و فیلتر بر اساس گام کاملوت.">
+            Inspect track metadata, audition Sonic Waveforms, and filter by Camelot key.
+          </p>
+</div>
+</a>
+</section>
+<!-- Recent Libraries -->
+<section class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-title text-title-md" data-design-text-token="title-md" data-i18n-en="Local library" data-i18n-fa="کتابخانه‌های محلی اخیر">Local library</h2>
+<a class="font-label text-label-md text-light-secondary dark:text-dark-secondary hover:underline" data-design-text-token="label-md" data-i18n-en="Open Export Center" data-i18n-fa="باز کردن مرکز خروجی" href="/export.html">Open Export Center</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+<div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+<div class="flex items-center gap-gutter-sm min-w-0">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span>
+<span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span class="font-mono text-mono-sm truncate" data-design-text-token="mono-sm">Local folders</span>
+</div>
+<span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums shrink-0" data-design-text-token="mono-sm">—</span>
+</div>
+<div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+<div class="flex items-center gap-gutter-sm min-w-0">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span>
+<span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span class="font-mono text-mono-sm truncate" data-design-text-token="mono-sm">Indexed music</span>
+</div>
+<span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums shrink-0" data-design-text-token="mono-sm">—</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Attribution -->
+<footer class="w-full px-gutter-xl py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">BeatSort · Local organizer</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Designed by Amir Mirbagheri | Powered by Real Labs</span>
+</footer>
+
+<script defer="" src="/locale.js"></script><script defer="" src="/connected.js"></script><script defer="" src="/app.js"></script></body></html>

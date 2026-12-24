@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BeatSort — Local organizer — Duplicate Finder</title>
+
+
+
+
+<style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: "Vazirmatn", "Inter", sans-serif; }
+  </style>
+<link href="/style.css" rel="stylesheet"/><link href="/runtime.css" rel="stylesheet"/><link rel="stylesheet" href="/glass.css">
+<script defer src="/glass.js"></script>
+</head>
+<body class="min-h-[1024px] w-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body flex flex-col" data-page="duplicates" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="flex flex-1 min-h-[1024px] pb-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Compact Customizable Sidebar -->
+<aside class="min-h-[1024px] w-60 shrink-0 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-e border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="flex flex-col gap-gutter-lg">
+<div class="flex items-center gap-gutter-sm px-gutter-xs">
+<div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center"><span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-symbol="graphic_eq"><span aria-hidden="true" class="bs-icon bs-generic-icon">≋</span></span></div>
+<div class="flex flex-col">
+<span class="font-headline text-title-md leading-tight" data-design-text-token="title-md">Music Finder</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Real Labs</span>
+</div>
+</div>
+<nav aria-label="Primary navigation" class="flex flex-col gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<span class="px-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Library &amp; Discovery</span>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md" href="/dashboard.html"><span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span><span data-design-text-token="label-md">Main Dashboard</span></a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md" href="/library.html"><span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span><span data-design-text-token="label-md">Music Library</span></a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md" href="/scanner.html"><span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span><span data-design-text-token="label-md">Folder Scanner</span></a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md" href="/similar.html"><span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span><span data-design-text-token="label-md">Similar Tracks</span></a>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<span class="px-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Mixing &amp; Analysis</span>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md" href="/bpm.html"><span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span><span data-design-text-token="label-md">BPM Explorer</span></a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md" href="/camelot.html"><span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span><span data-design-text-token="label-md">Camelot Wheel</span></a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md" href="/analysis.html"><span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span><span data-design-text-token="label-md">Audio Analysis</span></a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md" href="/playlist.html"><span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span><span data-design-text-token="label-md">Playlist Builder</span></a>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<span class="px-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Organize &amp; Tools</span>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md" href="/organizer.html"><span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span><span data-design-text-token="label-md">Smart Organizer</span></a>
+<a aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md" href="/duplicates.html"><span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span><span data-design-text-token="label-md">Duplicate Finder</span></a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md" href="/metadata.html"><span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span><span data-design-text-token="label-md">Metadata Editor</span></a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/export.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Export Center" data-i18n-fa="مرکز خروجی">Export Center</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md" href="/settings.html"><span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span><span data-design-text-token="label-md">Settings &amp; History</span></a>
+</div>
+</nav>
+</div>
+<div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+<span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Powered by Real Labs</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Designed by Amir Mirbagheri</span>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<header class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-md bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+<div class="flex items-center gap-gutter-md flex-1 min-w-[260px]">
+<div class="relative w-full max-w-md">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute top-1/2 -translate-y-1/2 start-3" data-symbol="search"><span aria-hidden="true" class="bs-icon bs-generic-icon">⌕</span></span>
+<input aria-label="Search duplicates" class="w-full ps-9 pe-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm" placeholder="Filter duplicate clusters by filename or codec..." type="search"/>
+</div>
+</div>
+<div class="flex items-center gap-gutter-sm">
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md" id="theme-toggle" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" data-symbol="contrast"><span aria-hidden="true" class="bs-icon bs-generic-icon">⚙</span></span><span data-design-text-token="label-md" id="theme-label">Light Theme</span></button>
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md" id="lang-toggle" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" data-symbol="translate"><span aria-hidden="true" class="bs-icon bs-generic-icon">☰</span></span><span data-design-text-token="label-md" id="lang-label">FA / RTL</span></button>
+</div>
+</header>
+<main class="p-gutter-xl flex flex-col gap-gutter-lg">
+<div class="flex flex-wrap items-center justify-between gap-gutter-md">
+<div>
+<h1 class="font-headline text-headline-lg" data-design-text-token="headline-lg">Duplicate Audio Finder</h1>
+<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">312 acoustic &amp; exact-hash duplicates detected · 8.4 GB reclaimable via quarantine.</p>
+</div>
+<button class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-symbol="auto_fix_high"><span aria-hidden="true" class="bs-icon bs-generic-icon">✓</span></span><span data-design-text-token="label-lg">Keep Highest Bitrate</span></button>
+</div>
+<!-- Duplicate Cluster 1 -->
+<article class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between">
+<span class="font-title text-title-md" data-design-text-token="title-md">Cluster #1 · Solaris — Midnight Echo (99.8% Acoustic Match)</span>
+<span class="font-mono text-mono-sm text-light-primary dark:text-dark-secondary" data-design-text-token="mono-sm">2 copies · 42.1 MB saved</span>
+</div>
+<div class="divide-y divide-light-outline-variant/50 dark:divide-dark-outline-variant/50">
+<div class="py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+<div class="flex flex-col">
+<span class="font-mono text-mono-sm" data-design-text-token="mono-sm" dir="ltr">E:\Lossless_Master\Electronic\Solaris_Midnight_Echo.flac</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">FLAC 24-bit · 1,411 kbps · 54.2 MB</span>
+</div>
+<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Keep (Master)</span>
+</div>
+<div class="py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+<div class="flex flex-col">
+<span class="font-mono text-mono-sm" data-design-text-token="mono-sm" dir="ltr">D:\DJ_Crate\Downloads\Midnight_Echo_320.mp3</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">MP3 CBR · 320 kbps · 14.8 MB</span>
+</div>
+<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Quarantine</span>
+</div>
+</div>
+</article>
+</main>
+</div>
+</div>
+<!-- Persistent Bottom Music Player -->
+<footer class="fixed bottom-0 inset-x-0 z-30 h-20 px-gutter-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 backdrop-blur-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-lg">
+<div class="flex items-center gap-gutter-md min-w-0">
+<div class="w-11 h-11 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-[22px]" data-symbol="music_note"><span aria-hidden="true" class="bs-icon bs-generic-icon">♪</span></span></div>
+<div class="flex flex-col min-w-0">
+<span class="font-title text-title-md truncate" data-design-text-token="title-md">Solaris — Midnight Echo</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">124.0 BPM · 8A · Melodic Techno</span>
+</div>
+</div>
+<div class="flex items-center gap-gutter-md">
+<button aria-label="Previous track" class="w-8 h-8 rounded-full flex items-center justify-center" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-symbol="skip_previous"><span aria-hidden="true" class="bs-icon bs-generic-icon">◀</span></span></button>
+<button aria-label="Pause" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-symbol="pause"><span aria-hidden="true" class="bs-icon bs-generic-icon">Ⅱ</span></span></button>
+<button aria-label="Next track" class="w-8 h-8 rounded-full flex items-center justify-center" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-symbol="skip_next"><span aria-hidden="true" class="bs-icon bs-generic-icon">▶</span></span></button>
+</div>
+<div class="hidden md:flex items-center gap-gutter-md flex-1 max-w-md">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">01:42</span>
+<div aria-label="Sonic Waveform" class="relative flex-1 h-7 flex items-center justify-between gap-0.5 px-1 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+<span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:35%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:55%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:42%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:78%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:92%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:64%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:48%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:85%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:95%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:70%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:52%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:68%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:88%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:96%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:74%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:45%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:60%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:82%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:90%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:62%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:48%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:72%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:84%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:58%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:40%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:65%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:76%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:50%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:38%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:62%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:74%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:44%"></span>
+<span aria-hidden="true" class="absolute top-0 bottom-0 start-[38%] w-0.5 bg-light-tertiary dark:bg-dark-tertiary"></span>
+</div>
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">06:18</span>
+</div>
+</footer>
+
+<script defer="" src="/locale.js"></script><script defer="" src="/connected.js"></script><script defer="" src="/app.js"></script></body></html>

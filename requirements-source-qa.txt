@@ -1,0 +1,3 @@
+# Tested Linux backend versions; native GUI not needed for this test path.
+numpy==2.3.5
+scipy==1.17.0

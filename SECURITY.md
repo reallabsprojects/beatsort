@@ -1,0 +1,3 @@
+# Security notes
+
+BeatSort is local-first, not a multi-user web service. Exact Host/Origin, launch capability, per-session token and local-path checks protect against some cross-origin and accidental operations, not local malware or all malformed media. Never forward or expose the loopback server. Use maintained external FFmpeg/Qt and no untrusted models. Verify source/output paths and preview before confirming. Avoid sending private paths, files, tokens or tracks in issue reports. Developers should use minimal synthetic reproductions. This prerelease is not a security certification; full dependency advisory coverage and audio parser fuzz testing remain pending.

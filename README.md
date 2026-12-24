@@ -1,0 +1,28 @@
+# BeatSort — local music organizer
+
+**0.5.0-rc.4+source.1** | Source-only prerelease candidate, not a Windows installer.  
+Creator: Amir Mirbagheri · Real Labs. [فارسی](README-FA.md)
+
+BeatSort scans local audio libraries and previews organized copies grouped by genre and 10/20-BPM bands. Originals and filenames are preserved. Metadata conflicts and uncertain results are sent to Review/Unknown rather than asserted as accurate genres.
+
+- Folder/file scanning, metadata, estimated BPM/key, exact-hash duplicates and playback.
+- Preview and explicit copy confirmation, collision-aware names, eligible-copy undo and export.
+- Persian RTL and English UI; a separate playback lane remains usable on compact windows.
+- Local conversion of authorized media only. Official platform help links are not a stream or playlist downloader.
+- Optional local model integration is not bundled; acoustic genre accuracy on representative real tracks is unverified.
+
+## Run from source
+
+Python 3.12, independently installed trusted FFmpeg and FFprobe on PATH, and a local project virtual environment. See [BUILD.md](BUILD.md).
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+ffmpeg -version
+ffprobe -version
+.\.venv\Scripts\python.exe app.py
+```
+
+To test safely, use an isolated new database and synthetic files you own. Do not publish personal library paths or export data. Never expose or forward the localhost server.
+
+**License:** authored code/docs MIT; official branding, logos, artwork and commercial fonts excluded. Generic text controls replace all icon/artwork payloads. See [LICENSE-SCOPE.md](LICENSE-SCOPE.md) and [THIRD-PARTY.md](THIRD-PARTY.md). [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Release notes](RELEASE-NOTES.md).

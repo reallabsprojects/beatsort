@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BeatSort — Local organizer — Main Dashboard</title>
+
+
+
+
+<style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: "Vazirmatn", "Inter", sans-serif; }
+  </style>
+<link href="/style.css" rel="stylesheet"/><link href="/runtime.css" rel="stylesheet"/><link rel="stylesheet" href="/glass.css">
+<script defer src="/glass.js"></script>
+</head>
+<body class="min-h-[1024px] w-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body flex flex-col" data-page="dashboard" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Main Desktop Shell: Sidebar + Workspace -->
+<div class="flex flex-1 min-h-[1024px] pb-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Compact Customizable Sidebar -->
+<aside class="min-h-[1024px] w-60 shrink-0 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-e border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen" id="app-sidebar">
+<div class="flex flex-col gap-gutter-lg">
+<!-- Brand Header -->
+<div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+<a class="flex items-center gap-gutter-sm hover:opacity-90 transition-opacity duration-state-change" href="/welcome.html">
+<span aria-hidden="true" class="w-8 h-8 shrink-0 bs-generic-icon">▦</span>
+<div class="flex flex-col">
+<span class="font-headline text-title-md leading-tight" data-design-text-token="title-md" data-i18n-en="BeatSort" data-i18n-fa="بیت‌سورت">BeatSort</span>
+<span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">Local organizer</span>
+</div>
+</a>
+</div>
+<!-- Navigation Groups -->
+<nav aria-label="Primary navigation" class="flex flex-col gap-gutter-md">
+<!-- Group 1: Library & Discovery -->
+<div class="flex flex-col gap-gutter-xs">
+<span class="px-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm" data-i18n-en="Library &amp; Discovery" data-i18n-fa="کتابخانه و کشف">Library &amp; Discovery</span>
+<a aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md" href="/dashboard.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Main Dashboard" data-i18n-fa="داشبورد اصلی">Main Dashboard</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/library.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Music Library" data-i18n-fa="کتابخانه موزیک">Music Library</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/scanner.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Folder Scanner" data-i18n-fa="اسکنر پوشه">Folder Scanner</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/similar.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Similar Tracks" data-i18n-fa="آهنگ‌های مشابه">Similar Tracks</span>
+</a>
+</div>
+<!-- Group 2: Mixing & Analysis -->
+<div class="flex flex-col gap-gutter-xs">
+<span class="px-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm" data-i18n-en="Mixing &amp; Analysis" data-i18n-fa="میکس و تحلیل">Mixing &amp; Analysis</span>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/bpm.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="BPM Explorer" data-i18n-fa="کاوشگر BPM">BPM Explorer</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/camelot.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Camelot Wheel" data-i18n-fa="چرخ کاملوت">Camelot Wheel</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/analysis.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Audio Analysis" data-i18n-fa="تحلیل صوتی">Audio Analysis</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/playlist.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Playlist Builder" data-i18n-fa="پلی‌لیست هوشمند">Playlist Builder</span>
+</a>
+</div>
+<!-- Group 3: Organize & Tools -->
+<div class="flex flex-col gap-gutter-xs">
+<span class="px-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm" data-i18n-en="Organize &amp; Tools" data-i18n-fa="مرتب‌سازی و ابزار">Organize &amp; Tools</span>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/organizer.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Smart Organizer" data-i18n-fa="مرتب‌ساز هوشمند">Smart Organizer</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/duplicates.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Duplicate Finder" data-i18n-fa="یافتن تکراری‌ها">Duplicate Finder</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/metadata.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Metadata Editor" data-i18n-fa="ویرایشگر متادیتا">Metadata Editor</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/export.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Export Center" data-i18n-fa="مرکز خروجی">Export Center</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change" href="/settings.html">
+<span aria-hidden="true" class="w-4 h-4 hidden dark:inline shrink-0 bs-generic-icon">▪</span><span aria-hidden="true" class="w-4 h-4 inline dark:hidden shrink-0 bs-generic-icon">▪</span>
+<span data-design-text-token="label-md" data-i18n-en="Settings &amp; History" data-i18n-fa="تنظیمات و تاریخچه">Settings &amp; History</span>
+</a>
+</div>
+</nav>
+</div>
+<!-- Attribution -->
+<div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+<span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Powered by Real Labs</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Designed by Amir Mirbagheri</span>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- Top Utility Bar -->
+<header class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-md bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+<div class="flex items-center gap-gutter-md flex-1 min-w-[260px]">
+<div class="relative w-full max-w-md">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute top-1/2 -translate-y-1/2 start-3" data-symbol="search"><span aria-hidden="true" class="bs-icon bs-generic-icon">⌕</span></span>
+<input aria-label="Instant search" class="w-full ps-9 pe-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary" placeholder="Instant search tracks, BPM, Camelot key (e.g. 124 8A)..." type="search"/>
+</div>
+</div>
+<div class="flex items-center gap-gutter-sm">
+<!-- Theme Toggle -->
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change" id="theme-toggle" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" data-symbol="contrast"><span aria-hidden="true" class="bs-icon bs-generic-icon">⚙</span></span>
+<span data-design-text-token="label-md" id="theme-label">Light Theme</span>
+</button>
+<!-- Language / Direction Toggle -->
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change" id="lang-toggle" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-secondary" data-symbol="translate"><span aria-hidden="true" class="bs-icon bs-generic-icon">☰</span></span>
+<span data-design-text-token="label-md" id="lang-label">FA / RTL</span>
+</button>
+<!-- Primary Action: Scan Library -->
+<a class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="/scanner.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-symbol="radar"><span aria-hidden="true" class="bs-icon bs-generic-icon">▤</span></span>
+<span data-design-text-token="label-lg" data-i18n-en="Scan Folders" data-i18n-fa="اسکن پوشه‌ها">Scan Folders</span>
+</a>
+</div>
+</header>
+<!-- Main Bento Grid -->
+<main class="beat-dash" data-live="1" aria-busy="true"></main>
+</div>
+</div>
+<!-- Persistent Bottom Music Player -->
+<footer class="fixed bottom-0 inset-x-0 z-30 h-20 px-gutter-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 backdrop-blur-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-lg">
+<div class="flex items-center gap-gutter-md min-w-0">
+<div class="w-11 h-11 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]" data-symbol="music_note"><span aria-hidden="true" class="bs-icon bs-generic-icon">♪</span></span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title text-title-md truncate" data-design-text-token="title-md">Solaris — Midnight Echo</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">124.0 BPM · 8A · Melodic Techno</span>
+</div>
+</div>
+<div class="flex items-center gap-gutter-md">
+<button aria-label="Previous track" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-symbol="skip_previous"><span aria-hidden="true" class="bs-icon bs-generic-icon">◀</span></span>
+</button>
+<button aria-label="Play or pause" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" id="play-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-symbol="pause" id="play-icon"><span aria-hidden="true" class="bs-icon bs-generic-icon">Ⅱ</span></span>
+</button>
+<button aria-label="Next track" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-symbol="skip_next"><span aria-hidden="true" class="bs-icon bs-generic-icon">▶</span></span>
+</button>
+</div>
+<div class="hidden md:flex items-center gap-gutter-md flex-1 max-w-md">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">01:42</span>
+<div aria-label="Sonic Waveform" class="relative flex-1 h-7 flex items-center justify-between gap-0.5 px-1 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+<span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:35%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:55%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:42%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:78%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:92%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:64%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:48%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:85%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:95%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:70%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:52%"></span><span class="w-1 rounded-full bg-light-tertiary dark:bg-dark-tertiary" style="height:68%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:88%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:96%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:74%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:45%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:60%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:82%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:90%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:62%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:48%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:72%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:84%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:58%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:40%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:65%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:76%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:50%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:38%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:62%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:74%"></span><span class="w-1 rounded-full bg-light-secondary/50 dark:bg-dark-secondary/40" style="height:44%"></span>
+<span aria-hidden="true" class="absolute top-0 bottom-0 start-[38%] w-0.5 bg-light-tertiary dark:bg-dark-tertiary"></span>
+</div>
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">06:18</span>
+</div>
+</footer>
+
+<script defer="" src="/locale.js"></script><script defer="" src="/connected.js"></script><script defer="" src="/app.js"></script></body></html>
