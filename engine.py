@@ -81,9 +81,15 @@ def analyze(p,root=None):
     if len(y)>rate*4:
         hop=128; n=512; frames=np.lib.stride_tricks.sliding_window_view(y,n)[::hop]; spec=np.log1p(np.abs(np.fft.rfft(frames*np.hanning(n))))
         onset=np.maximum(0,np.diff(spec,axis=0)).mean(axis=1); onset-=onset.mean()
-        ac=correlate(onset,onset,mode='full',method='fft')[len(onset)-1:]; lo=int(60*rate/hop/200); hi=min(len(ac)-1,int(60*rate/hop/65))
-        if hi>lo and ac[0]>1e-8:
-            peaks,_=find_peaks(ac[lo:hi+1]); peaks=peaks+lo
+        ac=correlate(onset,onset,mode='full',method='fft')[len(onset)-1:]; lo=int(60*rate/hop/200); hi=min(len(ac)-2,math.ceil(60*rate/hop/65))
+        if hi>=lo and ac[0]>1e-8:
+            # find_peaks excludes its slice endpoints. Inspect one neighboring
+            # sample on each side so true peaks at the lag limits stay eligible.
+            # Round the maximum lag outward: a 65-BPM impulse is centered at
+            # 79.51 onset frames, and its discrete peak may be lag 80.
+            left=max(0,lo-1); right=min(len(ac),hi+2)
+            peaks,_=find_peaks(ac[left:right]); peaks=peaks+left
+            peaks=peaks[(peaks>=lo)&(peaks<=hi)]
             if len(peaks) and max(float(ac[i]) for i in peaks)>0:
                 best=max(float(ac[i]) for i in peaks); lag=int(min(i for i in peaks if ac[i]>=best*0.75))
                 quality=float(ac[lag]/ac[0]);
@@ -171,8 +177,13 @@ class Engine:
     def _scan(self,root,single=False,job=None):
         try:
             files=[root] if single else []
+            discovery_complete=True
+            def walk_error(exc):
+                nonlocal discovery_complete
+                discovery_complete=False
+                self.state['errors'].append(f'Could not fully discover source folders: {str(exc)[:200]}')
             if not single:
-                for base,dirs,names in os.walk(root,followlinks=False):
+                for base,dirs,names in os.walk(root,followlinks=False,onerror=walk_error):
                     if job and job['cancel'].is_set():break
                     parent=Path(base)
                     if not guarded_path(parent):dirs[:]=[];continue
@@ -212,7 +223,7 @@ class Engine:
                     self.state['errors'].append(f'{p.name}: {str(e)[:200]}')
                 self.state['done']+=1
                 if job is not None:job['count']+=1
-            if not single and not (job and job['cancel'].is_set()):
+            if not single and discovery_complete and not (job and job['cancel'].is_set()):
                 existing=self.tracks()
                 stale=((t['path'],) for t in existing if t.get('scan_root')==str(root) and t['path'] not in found)
                 with self.connect() as c:c.executemany('DELETE FROM tracks WHERE path=?',stale)
