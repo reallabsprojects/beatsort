@@ -17,3 +17,7 @@ CI does not establish native Qt GUI behavior, installer/upgrade/uninstall, licen
 or signing of public binaries, true acoustic genre accuracy or full security assurance.
 The external-runtime versions come from setup-python/setup-node supported major lines;
 NumPy/SciPy wheels are version and SHA-256 pinned in requirements-ci.txt.
+
+## Optional required media gate
+
+Manual workflow dispatch with require_media=true demands FFmpeg and FFprobe already on PATH. Missing tools fail the gate explicitly; no dependency/tool downloads or music downloads are performed. Default push/PR and default manual behavior remain unchanged (core coverage plus media if tools exist). A required run does not certify a packaged installer or acoustic genre accuracy.

@@ -53,6 +53,7 @@ def run():
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--core-only", action="store_true")
     modes.add_argument("--media-if-present", action="store_true")
+    modes.add_argument("--media-required", action="store_true")
     args = parser.parse_args()
     # All existing tests use isolated temporary directories; no input tracks are fetched.
     loader = unittest.TestLoader()
@@ -70,9 +71,9 @@ def run():
         if not all(tools.values()):
             message = ("Full media-dependent suite NOT RUN; FFmpeg/FFprobe absent. "
                        "Core tests remain the only Python CI coverage; no automatic download.")
-            print("::notice::" + message, flush=True)
+            print(("::error::" if args.media_required else "::notice::") + message, flush=True)
             summary(message)
-            return 0
+            return 2 if args.media_required else 0
         summary(f"Full existing source suite: {len(discovered)} tests, "
                 "using existing runner FFmpeg/FFprobe (local synthetic test fixtures only).")
         selected = discovered
