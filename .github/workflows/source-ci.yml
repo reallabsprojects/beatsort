@@ -7,6 +7,10 @@ on:
         description: Require preinstalled FFmpeg and FFprobe, fail if either missing
         type: boolean
         default: false
+      provision_media:
+        description: Download reviewed SHA-256-pinned FFmpeg tools on temporary runners only
+        type: boolean
+        default: false
   push:
     branches: [main]
   pull_request:
@@ -80,6 +84,65 @@ jobs:
       - name: Full existing source suite only if FFmpeg and FFprobe already present
         if: ${{ github.event_name != 'workflow_dispatch' || !inputs.require_media }}
         run: ${{ matrix.python }} ci/source_checks.py --media-if-present
-      - name: Required synthetic media suite (manual gate, no downloads)
+      - name: Reject inconsistent manual media inputs
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.provision_media && !inputs.require_media }}
+        shell: bash
+        run: |
+          echo "::error::provision_media requires require_media=true"
+          exit 2
+      # Third-party Windows/Linux build vendor linked from ffmpeg.org/download.html.
+      # Exact daily tag and digests, never latest. No cache, artifact, or global install.
+      - name: Provision pinned FFmpeg on Linux (manual opt-in only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.require_media && inputs.provision_media && runner.os == 'Linux' }}
+        shell: bash
+        env:
+          FF_MEDIA_BASE: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42
+          FF_MEDIA_FILE: ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-lgpl-8.1.tar.xz
+          FF_MEDIA_SHA256: e20bc4f94aee6605ae0a3e510cb4616f60fe47b4732a36655d9a500b7278ae9c
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/beatsort-ffmpeg.XXXXXX")"
+          archive="$work/$FF_MEDIA_FILE"
+          curl --proto '=https' --proto-redir '=https' --fail --location --retry 2 --connect-timeout 20 --max-time 240 --output "$archive" "$FF_MEDIA_BASE/$FF_MEDIA_FILE"
+          printf '%s  %s\n' "$FF_MEDIA_SHA256" "$archive" | sha256sum --check --strict
+          mkdir "$work/extracted"
+          tar --extract --xz --file "$archive" --directory "$work/extracted" --no-same-owner --no-same-permissions
+          mapfile -t candidates < <(find "$work/extracted" -maxdepth 4 -type f -name ffmpeg -print)
+          test "${#candidates[@]}" -eq 1
+          bin="$(dirname "${candidates[0]}")"
+          test -f "$bin/ffprobe" && test -x "$bin/ffmpeg" && test -x "$bin/ffprobe"
+          "$bin/ffmpeg" -version
+          "$bin/ffprobe" -version
+          printf '%s\n' "$bin" >> "$GITHUB_PATH"
+      - name: Provision pinned FFmpeg on Windows (manual opt-in only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.require_media && inputs.provision_media && runner.os == 'Windows' }}
+        shell: pwsh
+        env:
+          FF_MEDIA_BASE: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42
+          FF_MEDIA_FILE: ffmpeg-n8.1.4-49-gaa9f7a5289-win64-lgpl-8.1.zip
+          FF_MEDIA_SHA256: ae34a86fcfe3f81ecbe611890fd3bcc77ce0f9cf2005dedac19d5d14fd8297b5
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $work = Join-Path $env:RUNNER_TEMP ("beatsort-ffmpeg-" + [guid]::NewGuid())
+          New-Item -ItemType Directory -Path $work | Out-Null
+          $archive = Join-Path $work $env:FF_MEDIA_FILE
+          curl.exe --proto '=https' --proto-redir '=https' --fail --location --retry 2 --connect-timeout 20 --max-time 240 --output $archive "$env:FF_MEDIA_BASE/$env:FF_MEDIA_FILE"
+          if ($LASTEXITCODE) { throw 'FFmpeg download failed' }
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash.ToLowerInvariant() -ne $env:FF_MEDIA_SHA256) {
+            throw 'FFmpeg archive SHA-256 mismatch'
+          }
+          $extract = Join-Path $work 'extracted'
+          Expand-Archive -LiteralPath $archive -DestinationPath $extract
+          $candidates = @(Get-ChildItem -LiteralPath $extract -Recurse -File -Filter 'ffmpeg.exe')
+          if ($candidates.Count -ne 1) { throw 'Unexpected FFmpeg layout' }
+          $bin = $candidates[0].Directory.FullName
+          $probe = Join-Path $bin 'ffprobe.exe'
+          if (!(Test-Path -LiteralPath $probe -PathType Leaf)) { throw 'FFprobe missing' }
+          & $candidates[0].FullName -version
+          if ($LASTEXITCODE) { throw 'FFmpeg version probe failed' }
+          & $probe -version
+          if ($LASTEXITCODE) { throw 'FFprobe version probe failed' }
+          $bin | Out-File -LiteralPath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Required synthetic media suite (manual gate)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.require_media }}
         run: ${{ matrix.python }} ci/source_checks.py --media-required
