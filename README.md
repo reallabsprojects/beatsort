@@ -28,3 +28,13 @@ To test safely, use an isolated new database and synthetic files you own. Do not
 **License:** authored code/docs MIT; official branding, logos, artwork and commercial fonts excluded. Generic text controls replace all icon/artwork payloads. See [LICENSE-SCOPE.md](LICENSE-SCOPE.md) and [THIRD-PARTY.md](THIRD-PARTY.md). [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Release notes](RELEASE-NOTES.md).
 
 RC5 fixes confirmed Windows short-path alias containment: copy succeeds after canonical comparison; originals remain intact. See QA-SOURCE.md.
+
+## Start exploring in about 60 seconds
+
+Read BUILD.md then with Python 3.12/FFmpeg/FFprobe already prepared use source in isolated data folder and inspect synthetic file copy preview; public source-only RC5, not installer.
+
+This is a short orientation, not an installation-time promise. Prepare documented prerequisites before running local examples. See the [release readiness checklist](RELEASE_CHECKLIST.md) for known limits and exact version evidence.
+
+[Roadmap and feedback priorities](ROADMAP.md) · [راهنمای فارسی](README-FA.md)
+
+**Feedback:** Provide synthetic reproduction with no personal paths or protected recording. [Issues](https://github.com/reallabsprojects/beatsort/issues). Use SECURITY for vulnerability reports; no private data.
