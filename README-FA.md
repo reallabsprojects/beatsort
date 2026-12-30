@@ -1,5 +1,9 @@
 # بیت‌سورت | مرتب‌سازی کتابخانهٔ موسیقی
 
+[وب‌سایت پروژه](https://reallabsprojects.github.io/beatsort/) · [پیش‌انتشار سورس RC5](https://github.com/reallabsprojects/beatsort/releases/tag/v0.5.0-rc.5%2Bsource.1) · [فایل ZIP سورس](https://github.com/reallabsprojects/beatsort/releases/download/v0.5.0-rc.5%2Bsource.1/BeatSort-0.5.0-rc.5-source.1.zip) · [چک‌سام SHA-256](https://github.com/reallabsprojects/beatsort/releases/download/v0.5.0-rc.5%2Bsource.1/BeatSort-0.5.0-rc.5-source.1-SHA256.txt)
+
+هش فایل را پیش از استخراج با چک‌سام انتشار مطابقت دهید. این بسته نصاب ویندوز نیست؛ تگ و فایل انتشار بدون تغییر مانده‌اند.
+
 **نسخهٔ 0.5.0-rc.5+source.1** — پیش‌انتشار سورس، بدون نصاب ویندوز.  
 طراح و توسعه‌دهنده: امیر میرباقری · Real Labs. [English](README.md)
 

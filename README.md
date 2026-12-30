@@ -1,5 +1,9 @@
 # BeatSort — local music organizer
 
+[Project website](https://reallabsprojects.github.io/beatsort/) · [RC5 source-only prerelease](https://github.com/reallabsprojects/beatsort/releases/tag/v0.5.0-rc.5%2Bsource.1) · [Source ZIP](https://github.com/reallabsprojects/beatsort/releases/download/v0.5.0-rc.5%2Bsource.1/BeatSort-0.5.0-rc.5-source.1.zip) · [SHA-256](https://github.com/reallabsprojects/beatsort/releases/download/v0.5.0-rc.5%2Bsource.1/BeatSort-0.5.0-rc.5-source.1-SHA256.txt)
+
+Verify the downloaded source ZIP against its release checksum. This is not a Windows installer; the published tag and archive remain unchanged.
+
 **0.5.0-rc.5+source.1** | Source-only prerelease candidate, not a Windows installer.  
 Creator: Amir Mirbagheri · Real Labs. [فارسی](README-FA.md)
 
